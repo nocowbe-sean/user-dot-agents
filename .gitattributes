@@ -1,0 +1,10 @@
+# 預設由 git 自動判斷文字/二進位並正規化行尾
+* text=auto
+
+# Shell 腳本必須用 LF，避免在 Windows checkout 成 CRLF 導致 bash 執行失敗
+*.sh text eol=lf
+
+# PowerShell / 批次檔在 Windows 使用 CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

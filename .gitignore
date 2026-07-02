@@ -1,0 +1,32 @@
+# ── 備份檔（install.sh 產生）───────────────────────────
+*.backup
+*.backup.*
+
+# ── macOS ──────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Windows ────────────────────────────────────────────
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ── 編輯器 / 暫存 ──────────────────────────────────────
+*.swp
+*.swo
+*~
+.idea/
+.vscode/*
+!.vscode/settings.json
+
+# ── Claude 執行期產物（不進版控）──────────────────────
+claude/skills/*/.cache/
+.skill-lock.json

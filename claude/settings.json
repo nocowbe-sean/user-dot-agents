@@ -1,0 +1,88 @@
+{
+  "cleanupPeriodDays": 20,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)",
+      "Bash(rm -r *)",
+      "Bash(rm -R *)",
+      "Bash(rm -f *)",
+      "Bash(sudo *)",
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Bash(diskutil erase*)",
+      "Bash(chmod 777 *)",
+      "Bash(chmod -R 777 *)",
+      "Bash(git reset --hard*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git clean -f*)",
+      "Bash(git branch -D*)",
+      "Bash(shutdown*)",
+      "Bash(reboot*)",
+      "Bash(: >*)",
+      "Bash(truncate *)",
+      "Bash(rd /s*)",
+      "Bash(del /f*)",
+      "Bash(Format-Volume*)",
+      "Bash(Clear-Disk*)",
+      "Bash(diskpart*)",
+      "Bash(takeown /f*)",
+      "Bash(Stop-Computer*)",
+      "Bash(Restart-Computer*)",
+      "Bash(Clear-Content*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -NonInteractive -File \"C:\\Users\\nocow\\.claude\\hooks\\log-bash-cmd.ps1\"",
+            "shell": "powershell",
+            "timeout": 5,
+            "async": true
+          },
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -NonInteractive -File \"C:\\Users\\nocow\\.claude\\hooks\\check-dangerous-cmd.ps1\"",
+            "shell": "powershell",
+            "timeout": 10,
+            "statusMessage": "檢查危險指令..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -NonInteractive -File \"C:\\Users\\nocow\\.claude\\hooks\\check-sensitive-files.ps1\"",
+            "shell": "powershell",
+            "timeout": 10,
+            "statusMessage": "檢查敏感檔案..."
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$HOME/.claude/statusline.sh\""
+  },
+  "effortLevel": "high",
+  "autoUpdatesChannel": "latest",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "enabledPlugins": {
+    "skill-creator@claude-plugins-official": true
+  }
+}
